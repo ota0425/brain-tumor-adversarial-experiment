@@ -11,6 +11,21 @@
 4. 最初は `MODE = "smoke"` のまま、上からすべて実行する。
 5. 動作を確認したら `MODE = "full"` に変更し、新しい `RUN_ID` で実行する。
 
+
+### Colab標準パッケージとの競合を避ける仕組み
+
+ノートブックの準備セルは、Colab標準のパッケージを削除・ダウングレードしません。
+`/content/pattern1_tf220` に独立したPython環境を作り、TensorFlow 2.20とGPU用依存ライブラリをそこだけにインストールします。
+Google Driveの接続・結果表示はColab標準環境、Configの読み込み・学習・評価は専用環境で実行します。
+初回は追加のダウンロードが必要ですが、準備完了後のセッション再起動は不要です。
+以前の版で標準環境のパッケージを削除した場合は、一度ランタイムを削除して、新しいGPUランタイムから実行してください。
+Drive上のデータやモデルはそのまま利用できます。
+
+設定の変更は設定セルの `CONFIG_OVERRIDES` に辞書で指定します。例えば `{'unfreeze_backbone_layers': 20}` です。
+専用環境のPythonは `EXPERIMENT_PYTHON`、プロセス環境は `EXPERIMENT_ENV` に保持し、すべての実験ステージで共通に使います。
+環境作成には標準のvenvと、pipの `--python` オプションを使います。Colab側でensurepipがなくても作成できる方式です。
+参考：[Pythonのvenv](https://docs.python.org/3/library/venv.html)、[pipで別のPython環境を管理する方法](https://pip.pypa.io/en/stable/topics/python-option/)。
+
 初期入力は次の2つです。Drive内で読み込むため、毎回アップロードし直す必要はありません。
 
 ```text
