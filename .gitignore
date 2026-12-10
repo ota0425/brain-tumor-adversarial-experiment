@@ -202,6 +202,8 @@ ThammasatResearch/__MACOSX/
 ThammasatResearch/dataset/
 ThammasatResearch/models/
 ThammasatResearch/results/
+ThammasatResearch/pattern1/
+experiments/pattern1/local_runs/
 **/.DS_Store
 
 # Local snapshots downloaded from Overleaf (extracted source is versioned)

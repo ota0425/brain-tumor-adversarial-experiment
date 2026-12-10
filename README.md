@@ -32,6 +32,11 @@ The archived run used Google Colab, an NVIDIA Tesla T4 GPU, Python 3.13.15, Tens
 
 ## Where to start
 
+For the new graduation-research comparison of adversarial training and feature
+squeezing, use [`pattern1_ablation_colab.ipynb`](pattern1_ablation_colab.ipynb)
+and the [Japanese experiment guide](experiments/pattern1/README.md). This is a
+separate experiment; its models and outputs do not replace the MICAD artifacts.
+
 For graduation-research and presentation preparation, use the [Japanese final research summary](docs/RESEARCH_SUMMARY_JA.md) or the [current Markdown summary](papers/adversarial-mri-detection-colab-rerun/paper.md). Historical drafts, reviews, and dated plans are labeled as such; their values are not the final rerun results.
 
 ```text

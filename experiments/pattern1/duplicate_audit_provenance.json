@@ -1,0 +1,7 @@
+{
+  "source": "zenodo_upload/results/pixel_leakage_scan.csv",
+  "source_sha256": "345c8d1a139b805c0d88c81fe1fef9a9aa098182e616164d9461496a618b5dbd",
+  "selection": "confirmed_duplicate == True",
+  "confirmed_count": 100,
+  "note": "Existing pixel-level audit; not a new duplicate detector."
+}
