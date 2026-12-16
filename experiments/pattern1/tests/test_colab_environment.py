@@ -30,7 +30,8 @@ class ColabEnvironmentTests(unittest.TestCase):
             source = cell_source(2).replace('/content/pattern1_tf220', str(target))
             probe = json.dumps({'python': str(target / 'bin/python'),
                                 'tensorflow': '2.20.0', 'gpu': ['/physical_device:GPU:0']})
-            with patch.dict(os.environ, {'PYTHONPATH': '/tmp/host-only-path'}), \
+            inline = 'module://matplotlib_inline.backend_inline'
+            with patch.dict(os.environ, {'PYTHONPATH': '/tmp/host-only-path', 'MPLBACKEND': inline}), \
                     patch('subprocess.run') as run, \
                     patch('subprocess.check_output', return_value=probe) as check:
                 namespace = {}
@@ -55,6 +56,8 @@ class ColabEnvironmentTests(unittest.TestCase):
                 host_library_path = os.environ.get('LD_LIBRARY_PATH')
                 exec(compile(source, 'setup_cell_again', 'exec'), namespace)
                 self.assertEqual(run.call_count, 2)  # no repeated installation
+                self.assertEqual(check.call_args.kwargs['env']['MPLBACKEND'], 'Agg')
+                self.assertEqual(os.environ['MPLBACKEND'], inline)
                 self.assertEqual(check.call_count, 2)  # GPU checked every time
                 self.assertTrue(namespace['EXPERIMENT_ENV']['LD_LIBRARY_PATH'].startswith(str(cuda_lib)))
                 self.assertIn(str(cuda_bin), namespace['EXPERIMENT_ENV']['PATH'].split(os.pathsep))
